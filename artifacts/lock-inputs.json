@@ -1,26 +1,26 @@
 {
   "schema_version": 1,
   "bundle_version": 1,
-  "nginx_version": "1.30.6",
-  "nginx_rpm_version": "1.30.6-1.el9.ngx",
+  "nginx_version": "1.30.8",
+  "nginx_rpm_version": "1.30.8-1.el9.ngx",
   "ubi_release": "9.8",
   "base_images": {
-    "builder": "registry.access.redhat.com/ubi9/ubi-minimal:9.8@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5",
-    "runtime": "registry.access.redhat.com/ubi9/ubi-micro:9.8@sha256:6d9eff186ce3ccf399c1835265e7fd3f83bd112cc3422da2d39fd44e234aab59"
+    "builder": "registry.access.redhat.com/ubi9/ubi-minimal:9.8@sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db",
+    "runtime": "registry.access.redhat.com/ubi9/ubi-micro:9.8@sha256:d3499a0896e2d6a1642f922615831bc5c2fd513bbb34f3446cabba530d9d54a2"
   },
   "architectures": {
     "amd64": {
       "rpm_architecture": "x86_64",
       "nginx_rpm": {
-        "sha256": "5f92cafc57547f037abd77d2ea63f59406bbed6d6964a7c2437d4fdde6b9bd85",
-        "url": "https://nginx.org/packages/rhel/9/x86_64/RPMS/nginx-1.30.6-1.el9.ngx.x86_64.rpm"
+        "sha256": "b0702eda578946baffd6db9b6fdd4a31712879a9a6b4d0aa9ad746b6d81a75b6",
+        "url": "https://nginx.org/packages/rhel/9/x86_64/RPMS/nginx-1.30.8-1.el9.ngx.x86_64.rpm"
       }
     },
     "arm64": {
       "rpm_architecture": "aarch64",
       "nginx_rpm": {
-        "sha256": "c882424486df6fb22d47f426a3a569db1fcdf10772c3ed955bb0f4ac9e2660e2",
-        "url": "https://nginx.org/packages/rhel/9/aarch64/RPMS/nginx-1.30.6-1.el9.ngx.aarch64.rpm"
+        "sha256": "6925462f7feabb3e7fe1157579a10b7b96b5e5d927d5233cce86e8fdd3ff384b",
+        "url": "https://nginx.org/packages/rhel/9/aarch64/RPMS/nginx-1.30.8-1.el9.ngx.aarch64.rpm"
       }
     }
   },

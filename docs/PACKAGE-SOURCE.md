@@ -1,7 +1,7 @@
 # NGINX package-source decision
 
 Status: official NGINX stable implemented for first-release qualification;
-`nginx-2:1.30.6-1.el9.ngx` is the current qualification candidate. The
+`nginx-2:1.30.8-1.el9.ngx` is the current qualification candidate. The
 superseded Red Hat UBI AppStream development input remains documented in
 [RPM provenance](RPM-PROVENANCE.md).
 
@@ -24,7 +24,7 @@ own health endpoint, and the operator status surface uses `stub_status`.
 
 Use the official NGINX stable RPM repository for the first release while
 retaining digest-pinned Red Hat UBI 9 Minimal and Micro base images. The
-selected implementation candidate is `nginx-2:1.30.6-1.el9.ngx`. Pin this
+selected implementation candidate is `nginx-2:1.30.8-1.el9.ngx`. Pin this
 exact epoch, version, and release independently for each architecture. Do not
 track the newest package implicitly during an ordinary or release build.
 
@@ -34,11 +34,26 @@ unchanged, signed RPM. All downloading and verification occurs before the
 container build as defined in
 [External artifact acquisition](ARTIFACT-ACQUISITION.md).
 
-The current candidate is 1.30.6, published for both `x86_64` and `aarch64`
+The current candidate is 1.30.8, published for both `x86_64` and `aarch64`
 with a matching source RPM. Independent owner review of this changed selection
 is **pending**; the previous candidate's review does not approve this refresh.
 Publisher signatures, dependency locks, native runtime tests, SBOMs, and
 scanner results must be checked before accepting release-candidate evidence.
+
+### Why the candidate moved from 1.30.6
+
+The weekly input-drift report (#42) identified stable 1.30.8 on both
+architectures and moved UBI 9.8 Minimal/Micro manifest digests. Refresh both
+native locks and bind the component inventory to their new SHA-256 values.
+The [stable changelog](https://nginx.org/en/CHANGES-1.30) records the
+1.30.7 resolver, HTTP/2, HTTP/3, stream, mail and TLS fixes, followed by
+1.30.8's TLS 1.3 early-data CPU fix (CVE-2026-132779).
+
+The [publisher advisory index](https://nginx.org/en/security_advisories.html)
+lists CVE-2026-93479 as fixed in 1.30.6 and later. Thus 1.30.8 includes
+the fix; this refresh is not its first fixed stable release. The watched
+Grype-only finding must still be assessed using retained scanner evidence;
+no finding is suppressed by this version selection.
 
 ### Why the candidate moved from 1.30.5
 
@@ -97,7 +112,7 @@ management.
 | Area | Red Hat UBI AppStream RPM | Official NGINX RPM |
 | --- | --- | --- |
 | Release cadence | RHEL module-stream lifecycle with Red Hat backports. | NGINX stable or mainline release cadence. |
-| Package position | Superseded development input: `nginx-core-2:1.26.3-9.module+el9.8.0+24845+a897661e.4`, itself a replacement for a module build withdrawn upstream. | Selected candidate: `nginx-2:1.30.6-1.el9.ngx`. |
+| Package position | Superseded development input: `nginx-core-2:1.26.3-9.module+el9.8.0+24845+a897661e.4`, itself a replacement for a module build withdrawn upstream. | Selected candidate: `nginx-2:1.30.8-1.el9.ngx`. |
 | Package trust | Red Hat repository metadata and release key. | NGINX repository and NGINX signing key. |
 | Platform statement | Packaged as part of UBI/RHEL content. | NGINX documents RHEL 9 packages for x86_64 and aarch64; this project must qualify them on UBI 9. |
 | Security maintenance | Red Hat errata and backported fixes. | New upstream NGINX package releases. |
@@ -120,7 +135,7 @@ Implementation requires:
    key-expiration and rotation handling. The official key bundle observed on
    2026-09-12 has SHA-256
    `55385da31d198fa6a5012d40ae98ecb272a6c4e8fffffba94719ffd3e87de37a`
-   and contains three primary keys. The selected 1.30.6 RPMs are signed by
+   and contains three primary keys. The selected 1.30.8 RPMs are signed by
    fingerprint `8540 A6F1 8833 A80E 9C16 53A4 2FD2 1310 B49F 6B46`; the
    artifact locks accept that signer specifically. Do not infer approval of
    every certificate in the downloaded bundle. The official installation
