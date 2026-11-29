@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
-ARG UBI_MINIMAL_IMAGE="registry.access.redhat.com/ubi9/ubi-minimal:9.8@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5"
-ARG UBI_MICRO_IMAGE="registry.access.redhat.com/ubi9/ubi-micro:9.8@sha256:6d9eff186ce3ccf399c1835265e7fd3f83bd112cc3422da2d39fd44e234aab59"
+ARG UBI_MINIMAL_IMAGE="registry.access.redhat.com/ubi9/ubi-minimal:9.8@sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db"
+ARG UBI_MICRO_IMAGE="registry.access.redhat.com/ubi9/ubi-micro:9.8@sha256:d3499a0896e2d6a1642f922615831bc5c2fd513bbb34f3446cabba530d9d54a2"
 
 # The caller overrides this empty stage with a verified local named context.
 # Keeping the fallback empty makes a missing bundle fail instead of pulling an
@@ -45,8 +45,8 @@ LABEL org.opencontainers.image.title="NGINX on Red Hat UBI 9" \
       org.opencontainers.image.documentation="https://github.com/datopsis/nginx-ubi#readme" \
       org.opencontainers.image.licenses="BSD-2-Clause AND Apache-2.0" \
       org.opencontainers.image.vendor="Datopsis" \
-      org.opencontainers.image.version="1.30.6" \
-      io.datopsis.nginx.rpm-version="2:1.30.6-1.el9.ngx"
+      org.opencontainers.image.version="1.30.8" \
+      io.datopsis.nginx.rpm-version="2:1.30.8-1.el9.ngx"
 
 COPY --from=builder /runtime/ /
 RUN rm -rf /etc/yum.repos.d

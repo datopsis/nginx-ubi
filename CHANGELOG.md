@@ -10,6 +10,14 @@ but container releases use the upstream-derived format documented in
 
 ### Fixed
 
+- Refresh the signed NGINX inputs from 1.30.6 to 1.30.8 on amd64 and arm64,
+  update both UBI 9.8 base digests, and regenerate the native RPM locks and
+  component bindings through the existing Actions resolver. Keep provenance
+  labels and the feature contract aligned with the selected package.
+- Retry transient artifact downloads up to three attempts with backoff,
+  retaining size/SHA-256 checks and failing immediately on other HTTP errors
+  or integrity mismatches. Cover the network behavior with mocked tests.
+
 - Regenerated both native RPM locks from the public UBI repositories, updating
   the util-linux family to 2.37.4-28.el9_9.1 and expat to 2.5.0-9.el9_9.4.
   Rebound the unchanged 79-component inventory to the new locks; base digests,

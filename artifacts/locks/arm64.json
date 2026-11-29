@@ -3,18 +3,18 @@
   "bundle_version": 1,
   "architecture": "arm64",
   "rpm_architecture": "aarch64",
-  "generated_at": "2026-11-13T04:47:33Z",
-  "nginx_version": "1.30.6",
-  "nginx_rpm_version": "1.30.6-1.el9.ngx",
+  "generated_at": "2026-11-29T15:35:46Z",
+  "nginx_version": "1.30.8",
+  "nginx_rpm_version": "1.30.8-1.el9.ngx",
   "base_images": {
     "builder": {
-      "reference": "registry.access.redhat.com/ubi9/ubi-minimal:9.8@sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5",
-      "digest": "sha256:4b79c93106c14ad1c234907f83441ff0e4f8d24e78426a36e159098e9f7e6fa5",
+      "reference": "registry.access.redhat.com/ubi9/ubi-minimal:9.8@sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db",
+      "digest": "sha256:f26ef64172ea61f5ac5ba4be8c5c738bf8760b22b3e5148ce7b40f7308ab32db",
       "platform": "linux/arm64"
     },
     "runtime": {
-      "reference": "registry.access.redhat.com/ubi9/ubi-micro:9.8@sha256:6d9eff186ce3ccf399c1835265e7fd3f83bd112cc3422da2d39fd44e234aab59",
-      "digest": "sha256:6d9eff186ce3ccf399c1835265e7fd3f83bd112cc3422da2d39fd44e234aab59",
+      "reference": "registry.access.redhat.com/ubi9/ubi-micro:9.8@sha256:d3499a0896e2d6a1642f922615831bc5c2fd513bbb34f3446cabba530d9d54a2",
+      "digest": "sha256:d3499a0896e2d6a1642f922615831bc5c2fd513bbb34f3446cabba530d9d54a2",
       "platform": "linux/arm64"
     }
   },
@@ -271,16 +271,16 @@
       "name": "expat",
       "epoch": 0,
       "version": "2.5.0",
-      "release": "9.el9_9.4",
+      "release": "9.el9_9.8",
       "architecture": "aarch64",
-      "nevra": "expat-0:2.5.0-9.el9_9.4.aarch64",
-      "filename": "expat-2.5.0-9.el9_9.4.aarch64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/e/expat-2.5.0-9.el9_9.4.aarch64.rpm",
+      "nevra": "expat-0:2.5.0-9.el9_9.8.aarch64",
+      "filename": "expat-2.5.0-9.el9_9.8.aarch64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/e/expat-2.5.0-9.el9_9.8.aarch64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 123156,
-      "sha256": "bcaa948dd26957b4633325ad07beae7074cceab75ad9f1ff664c244ecb40ca78",
+      "size": 128203,
+      "sha256": "ff89a9d273790ed3623a3bc45484d819665503023df1157eb1a3e2bb0f7c1897",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "expat-2.5.0-9.el9_9.4.src.rpm"
+      "source_rpm": "expat-2.5.0-9.el9_9.8.src.rpm"
     },
     {
       "name": "filesystem",
@@ -840,17 +840,17 @@
     {
       "name": "nginx",
       "epoch": 2,
-      "version": "1.30.6",
+      "version": "1.30.8",
       "release": "1.el9.ngx",
       "architecture": "aarch64",
-      "nevra": "nginx-2:1.30.6-1.el9.ngx.aarch64",
-      "filename": "nginx-1.30.6-1.el9.ngx.aarch64.rpm",
-      "url": "https://nginx.org/packages/rhel/9/aarch64/RPMS/nginx-1.30.6-1.el9.ngx.aarch64.rpm",
+      "nevra": "nginx-2:1.30.8-1.el9.ngx.aarch64",
+      "filename": "nginx-1.30.8-1.el9.ngx.aarch64.rpm",
+      "url": "https://nginx.org/packages/rhel/9/aarch64/RPMS/nginx-1.30.8-1.el9.ngx.aarch64.rpm",
       "repository": "nginx-stable",
-      "size": 1090389,
-      "sha256": "c882424486df6fb22d47f426a3a569db1fcdf10772c3ed955bb0f4ac9e2660e2",
+      "size": 1092569,
+      "sha256": "6925462f7feabb3e7fe1157579a10b7b96b5e5d927d5233cce86e8fdd3ff384b",
       "signing_key_fingerprint": "8540A6F18833A80E9C1653A42FD21310B49F6B46",
-      "source_rpm": "nginx-1.30.6-1.el9.ngx.src.rpm"
+      "source_rpm": "nginx-1.30.8-1.el9.ngx.src.rpm"
     },
     {
       "name": "openssl",
@@ -1096,61 +1096,61 @@
       "name": "systemd",
       "epoch": 0,
       "version": "252",
-      "release": "79.el9_9",
+      "release": "79.el9_9.1",
       "architecture": "aarch64",
-      "nevra": "systemd-0:252-79.el9_9.aarch64",
-      "filename": "systemd-252-79.el9_9.aarch64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/systemd-252-79.el9_9.aarch64.rpm",
+      "nevra": "systemd-0:252-79.el9_9.1.aarch64",
+      "filename": "systemd-252-79.el9_9.1.aarch64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/systemd-252-79.el9_9.1.aarch64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 4146864,
-      "sha256": "be3394e595e19b1d5ecfc754c325e534a609fe2ffde4d9be96b453eb5b64e721",
+      "size": 4147496,
+      "sha256": "a7dc6e637c8454b0f2ad1184c1ff8c521e7f2f79dfa92fcd881a7c39eba2c577",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "systemd-252-79.el9_9.src.rpm"
+      "source_rpm": "systemd-252-79.el9_9.1.src.rpm"
     },
     {
       "name": "systemd-libs",
       "epoch": 0,
       "version": "252",
-      "release": "79.el9_9",
+      "release": "79.el9_9.1",
       "architecture": "aarch64",
-      "nevra": "systemd-libs-0:252-79.el9_9.aarch64",
-      "filename": "systemd-libs-252-79.el9_9.aarch64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/systemd-libs-252-79.el9_9.aarch64.rpm",
+      "nevra": "systemd-libs-0:252-79.el9_9.1.aarch64",
+      "filename": "systemd-libs-252-79.el9_9.1.aarch64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/systemd-libs-252-79.el9_9.1.aarch64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 629822,
-      "sha256": "867fa806604bdf721ad4ee82908a2078ae42e20a32da86de88b47b71430dfe11",
+      "size": 630510,
+      "sha256": "885f7c5c0d724b93f5f6e0646135e45de1b7ded1845497061112fe3d8e75adc6",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "systemd-252-79.el9_9.src.rpm"
+      "source_rpm": "systemd-252-79.el9_9.1.src.rpm"
     },
     {
       "name": "systemd-pam",
       "epoch": 0,
       "version": "252",
-      "release": "79.el9_9",
+      "release": "79.el9_9.1",
       "architecture": "aarch64",
-      "nevra": "systemd-pam-0:252-79.el9_9.aarch64",
-      "filename": "systemd-pam-252-79.el9_9.aarch64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/systemd-pam-252-79.el9_9.aarch64.rpm",
+      "nevra": "systemd-pam-0:252-79.el9_9.1.aarch64",
+      "filename": "systemd-pam-252-79.el9_9.1.aarch64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/systemd-pam-252-79.el9_9.1.aarch64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 248434,
-      "sha256": "7f54df47624ec7c68c6fdae65c502a2f744d817cbe5111705a8442ed3a4adfb5",
+      "size": 248855,
+      "sha256": "72f0c60a89b659a2d674fcc6d82026fa7d2c913cfc26b03a52065bd0e77e6220",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "systemd-252-79.el9_9.src.rpm"
+      "source_rpm": "systemd-252-79.el9_9.1.src.rpm"
     },
     {
       "name": "systemd-rpm-macros",
       "epoch": 0,
       "version": "252",
-      "release": "79.el9_9",
+      "release": "79.el9_9.1",
       "architecture": "noarch",
-      "nevra": "systemd-rpm-macros-0:252-79.el9_9.noarch",
-      "filename": "systemd-rpm-macros-252-79.el9_9.noarch.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.noarch.rpm",
+      "nevra": "systemd-rpm-macros-0:252-79.el9_9.1.noarch",
+      "filename": "systemd-rpm-macros-252-79.el9_9.1.noarch.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/os/Packages/s/systemd-rpm-macros-252-79.el9_9.1.noarch.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 41417,
-      "sha256": "601a5463e84ace10a8b696beb3816ef8bc7d20afb6fecb539f585b29e97ceabf",
+      "size": 41813,
+      "sha256": "07f7baa81b0ba437650f222813b0e8f316914d1b06440fa83b819a8c7e4bef6d",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "systemd-252-79.el9_9.src.rpm"
+      "source_rpm": "systemd-252-79.el9_9.1.src.rpm"
     },
     {
       "name": "tzdata",
@@ -1321,11 +1321,11 @@
       "sha256": "b8f84fce832cc69fa028a8b57af8d5598447f612262b418799714e1ef20dc0eb"
     },
     {
-      "filename": "expat-2.5.0-9.el9_9.4.src.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/source/SRPMS/Packages/e/expat-2.5.0-9.el9_9.4.src.rpm",
+      "filename": "expat-2.5.0-9.el9_9.8.src.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/source/SRPMS/Packages/e/expat-2.5.0-9.el9_9.8.src.rpm",
       "repository": "ubi-9-baseos-source-rpms",
-      "size": 8414151,
-      "sha256": "c461966c67935df3c01d4755d76b9b9ff8894936aaf99000716976ffad14acda"
+      "size": 8431764,
+      "sha256": "eab744300e98369808dc49c509237234da7ded9273e806b2bd29fb7a4f316b0b"
     },
     {
       "filename": "filesystem-3.16-5.el9.src.rpm",
@@ -1510,11 +1510,11 @@
       "sha256": "cdb59ed3771a3a4f00e2ffca853f2de4aa887e3d5c3655317f2e2c03f461103f"
     },
     {
-      "filename": "nginx-1.30.6-1.el9.ngx.src.rpm",
-      "url": "https://nginx.org/packages/rhel/9/SRPMS/nginx-1.30.6-1.el9.ngx.src.rpm",
+      "filename": "nginx-1.30.8-1.el9.ngx.src.rpm",
+      "url": "https://nginx.org/packages/rhel/9/SRPMS/nginx-1.30.8-1.el9.ngx.src.rpm",
       "repository": "nginx-stable-source",
-      "size": 1351753,
-      "sha256": "1d1f28b49fbe862cb2ab5ed255bfcdea7fcb0499f046ccb2845e9f7741939425"
+      "size": 1353610,
+      "sha256": "e05488bb3a53e87be5095d92481ebc267208131ea7c0108db2a7f2997e907ff8"
     },
     {
       "filename": "openssl-3.5.9-1.el9_9.src.rpm",
@@ -1601,11 +1601,11 @@
       "sha256": "96aaea75354d0c85176f47e96f2107de88db093bf31b4baf0abe73c36976526d"
     },
     {
-      "filename": "systemd-252-79.el9_9.src.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.src.rpm",
+      "filename": "systemd-252-79.el9_9.1.src.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/aarch64/baseos/source/SRPMS/Packages/s/systemd-252-79.el9_9.1.src.rpm",
       "repository": "ubi-9-baseos-source-rpms",
-      "size": 45061118,
-      "sha256": "ddda500164b45e4c4057c8f55d9c6addabb1867d12140f8a947e3ae29815d0cd"
+      "size": 45069139,
+      "sha256": "769a78a55d84d5c044904039375ff8936319ce6b4fede9e54d29f4920fe6c33b"
     },
     {
       "filename": "tzdata-2026f-1.el9_9.src.rpm",

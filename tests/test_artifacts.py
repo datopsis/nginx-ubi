@@ -313,15 +313,21 @@ class ArtifactLockTests(unittest.TestCase):
         self.assertFalse(failed_output.exists())
         self.assertEqual(list(self.root.glob(".failed.*")), [])
 
-    def run_download(self, outcomes, payload=b"rpm", record=None):
+    def run_download(self, outcomes, payload=b"rpm", record=None, expected_attempts=None):
         destination = self.root / "download.rpm"
         record = record or {"size": len(payload), "sha256": artifacts.hashlib.sha256(payload).hexdigest()}
         opener = mock.Mock()
         opener.open.side_effect = outcomes
         with mock.patch.object(artifacts.urllib.request, "build_opener", return_value=opener), \
                 mock.patch.object(artifacts.time, "sleep") as sleep:
-            artifacts.download("https://nginx.org/test.rpm", destination,
-                               {"nginx.org"}, mock.sentinel.context, None, record)
+            try:
+                artifacts.download("https://nginx.org/test.rpm", destination,
+                                   {"nginx.org"}, mock.sentinel.context, None, record)
+            finally:
+                if expected_attempts is not None:
+                    self.assertEqual(opener.open.call_count, expected_attempts)
+                    self.assertEqual(sleep.call_args_list,
+                                     [mock.call(2 ** n) for n in range(expected_attempts - 1)])
         return destination, opener, sleep
 
     def test_download_retries_transient_network_and_http_errors(self) -> None:
@@ -339,9 +345,9 @@ class ArtifactLockTests(unittest.TestCase):
                 self.assertEqual(sleep.call_args_list, [mock.call(1), mock.call(2)])
 
     def test_download_stops_after_three_attempts(self) -> None:
-        with mock.patch.object(artifacts.time, "sleep"):
-            with self.assertRaises(artifacts.LockError):
-                self.run_download([TimeoutError(), TimeoutError(), TimeoutError(), io.BytesIO(b"rpm")])
+        with self.assertRaises(artifacts.LockError):
+            self.run_download([TimeoutError(), TimeoutError(), TimeoutError(), io.BytesIO(b"rpm")],
+                              expected_attempts=3)
         self.assertFalse((self.root / "download.rpm").exists())
 
     def test_download_rejects_nontransient_failures_without_retry(self) -> None:
@@ -350,10 +356,9 @@ class ArtifactLockTests(unittest.TestCase):
         errors += [artifacts.urllib.error.HTTPError("https://nginx.org/test.rpm", code, "error", {}, None)
                    for code in (400, 401, 403, 404, 408, 410, 422)]
         for error in errors:
-            with self.subTest(error=error), mock.patch.object(artifacts.time, "sleep") as sleep:
+            with self.subTest(error=error):
                 with self.assertRaises(artifacts.LockError):
-                    self.run_download([error, AssertionError("must not retry")])
-                sleep.assert_not_called()
+                    self.run_download([error, AssertionError("must not retry")], expected_attempts=1)
                 self.assertFalse((self.root / "download.rpm").exists())
 
     def test_download_checks_size_and_hash_after_retry(self) -> None:
@@ -362,7 +367,7 @@ class ArtifactLockTests(unittest.TestCase):
                 with self.assertRaises(artifacts.LockError):
                     self.run_download([TimeoutError(), io.BytesIO(payload)], record={
                         "size": 3, "sha256": artifacts.hashlib.sha256(b"rpm").hexdigest(),
-                    })
+                    }, expected_attempts=2)
                 self.assertFalse((self.root / "download.rpm").exists())
 
     def test_download_discards_partial_response_before_retry(self) -> None:
