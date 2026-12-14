@@ -10,6 +10,10 @@ but container releases use the upstream-derived format documented in
 
 ### Fixed
 
+- Refresh both native UBI RPM locks for glibc 2.34-290.el9_9.2, OpenSSL
+  3.5.10-1.el9_9, D-Bus 1.12.20-10.el9_9.1, and libzstd
+  1.5.5-1.el9_9.1; rebind the component inventory to the refreshed locks.
+
 - Refresh the signed NGINX inputs from 1.30.6 to 1.30.8 on amd64 and arm64,
   update both UBI 9.8 base digests, and regenerate the native RPM locks and
   component bindings through the existing Actions resolver. Keep provenance
