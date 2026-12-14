@@ -3,7 +3,7 @@
   "bundle_version": 1,
   "architecture": "amd64",
   "rpm_architecture": "x86_64",
-  "generated_at": "2026-11-29T15:35:38Z",
+  "generated_at": "2026-12-14T13:50:56Z",
   "nginx_version": "1.30.8",
   "nginx_rpm_version": "1.30.8-1.el9.ngx",
   "base_images": {
@@ -226,16 +226,16 @@
       "name": "dbus",
       "epoch": 1,
       "version": "1.12.20",
-      "release": "10.el9",
+      "release": "10.el9_9.1",
       "architecture": "x86_64",
-      "nevra": "dbus-1:1.12.20-10.el9.x86_64",
-      "filename": "dbus-1.12.20-10.el9.x86_64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/d/dbus-1.12.20-10.el9.x86_64.rpm",
+      "nevra": "dbus-1:1.12.20-10.el9_9.1.x86_64",
+      "filename": "dbus-1.12.20-10.el9_9.1.x86_64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/d/dbus-1.12.20-10.el9_9.1.x86_64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 10257,
-      "sha256": "584fa34628711bf582f75150da84435293db892f7a5d979606958a6b58bfec70",
+      "size": 10441,
+      "sha256": "c560bd8e7f650f28c70d9871a71fa3f5713c89130f8f2d6c5ec41442681e97f0",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "dbus-1.12.20-10.el9.src.rpm"
+      "source_rpm": "dbus-1.12.20-10.el9_9.1.src.rpm"
     },
     {
       "name": "dbus-broker",
@@ -256,16 +256,16 @@
       "name": "dbus-common",
       "epoch": 1,
       "version": "1.12.20",
-      "release": "10.el9",
+      "release": "10.el9_9.1",
       "architecture": "noarch",
-      "nevra": "dbus-common-1:1.12.20-10.el9.noarch",
-      "filename": "dbus-common-1.12.20-10.el9.noarch.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/d/dbus-common-1.12.20-10.el9.noarch.rpm",
+      "nevra": "dbus-common-1:1.12.20-10.el9_9.1.noarch",
+      "filename": "dbus-common-1.12.20-10.el9_9.1.noarch.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/d/dbus-common-1.12.20-10.el9_9.1.noarch.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 20733,
-      "sha256": "c6199e3eeb6b47fe19451386e9e79fdc86aa482e85171aa10eac5e4b4dfcffda",
+      "size": 20935,
+      "sha256": "fecf9b9706f4083b98545a0419d2d7b10b8bddf3df64f9a652a5781cf353b0f8",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "dbus-1.12.20-10.el9.src.rpm"
+      "source_rpm": "dbus-1.12.20-10.el9_9.1.src.rpm"
     },
     {
       "name": "expat",
@@ -316,46 +316,46 @@
       "name": "glibc",
       "epoch": 0,
       "version": "2.34",
-      "release": "290.el9_9",
+      "release": "290.el9_9.2",
       "architecture": "x86_64",
-      "nevra": "glibc-0:2.34-290.el9_9.x86_64",
-      "filename": "glibc-2.34-290.el9_9.x86_64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-2.34-290.el9_9.x86_64.rpm",
+      "nevra": "glibc-0:2.34-290.el9_9.2.x86_64",
+      "filename": "glibc-2.34-290.el9_9.2.x86_64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-2.34-290.el9_9.2.x86_64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 2086641,
-      "sha256": "aa79968c8d11567b416254a7db2fc2de5543b39f78819f57ec26797e01563c13",
+      "size": 2084959,
+      "sha256": "ec14a172d9d50cb84956a4771b97693a6533d4ba5121287a8384fc121dd15b7e",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "glibc-2.34-290.el9_9.src.rpm"
+      "source_rpm": "glibc-2.34-290.el9_9.2.src.rpm"
     },
     {
       "name": "glibc-common",
       "epoch": 0,
       "version": "2.34",
-      "release": "290.el9_9",
+      "release": "290.el9_9.2",
       "architecture": "x86_64",
-      "nevra": "glibc-common-0:2.34-290.el9_9.x86_64",
-      "filename": "glibc-common-2.34-290.el9_9.x86_64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.x86_64.rpm",
+      "nevra": "glibc-common-0:2.34-290.el9_9.2.x86_64",
+      "filename": "glibc-common-2.34-290.el9_9.2.x86_64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-common-2.34-290.el9_9.2.x86_64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 322779,
-      "sha256": "f88e4c6206222234f8a5cabacfefad2aa9b939bc1a1b60e6839a44c9303f8ca9",
+      "size": 321438,
+      "sha256": "98e2a11467d4e461f70813b501d6a302cd75a8393f7e74c05b31fd6d760fdc54",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "glibc-2.34-290.el9_9.src.rpm"
+      "source_rpm": "glibc-2.34-290.el9_9.2.src.rpm"
     },
     {
       "name": "glibc-minimal-langpack",
       "epoch": 0,
       "version": "2.34",
-      "release": "290.el9_9",
+      "release": "290.el9_9.2",
       "architecture": "x86_64",
-      "nevra": "glibc-minimal-langpack-0:2.34-290.el9_9.x86_64",
-      "filename": "glibc-minimal-langpack-2.34-290.el9_9.x86_64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.x86_64.rpm",
+      "nevra": "glibc-minimal-langpack-0:2.34-290.el9_9.2.x86_64",
+      "filename": "glibc-minimal-langpack-2.34-290.el9_9.2.x86_64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/g/glibc-minimal-langpack-2.34-290.el9_9.2.x86_64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 31197,
-      "sha256": "04d7a703dbc771cb5831c2ec26752703fa4c8e554d591fce0b5d1486548f5a4d",
+      "size": 30441,
+      "sha256": "d326da350a3b63f2061ce9a1fc1c00b12842f1d0cc23f989ba08ae51772450dd",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "glibc-2.34-290.el9_9.src.rpm"
+      "source_rpm": "glibc-2.34-290.el9_9.2.src.rpm"
     },
     {
       "name": "gmp",
@@ -781,16 +781,16 @@
       "name": "libzstd",
       "epoch": 0,
       "version": "1.5.5",
-      "release": "1.el9",
+      "release": "1.el9_9.1",
       "architecture": "x86_64",
-      "nevra": "libzstd-0:1.5.5-1.el9.x86_64",
-      "filename": "libzstd-1.5.5-1.el9.x86_64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/l/libzstd-1.5.5-1.el9.x86_64.rpm",
+      "nevra": "libzstd-0:1.5.5-1.el9_9.1.x86_64",
+      "filename": "libzstd-1.5.5-1.el9_9.1.x86_64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/l/libzstd-1.5.5-1.el9_9.1.x86_64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 304135,
-      "sha256": "d8a149f0d8f217126642cc4b40199d631b940f7d227191cc2179f3158fd47f9e",
+      "size": 307630,
+      "sha256": "1fa5a3a41918c66c21c70d24e383ddb05c8c104464aae61c2f0fde5b1f74c662",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "zstd-1.5.5-1.el9.src.rpm"
+      "source_rpm": "zstd-1.5.5-1.el9_9.1.src.rpm"
     },
     {
       "name": "lz4-libs",
@@ -855,17 +855,17 @@
     {
       "name": "openssl",
       "epoch": 1,
-      "version": "3.5.9",
+      "version": "3.5.10",
       "release": "1.el9_9",
       "architecture": "x86_64",
-      "nevra": "openssl-1:3.5.9-1.el9_9.x86_64",
-      "filename": "openssl-3.5.9-1.el9_9.x86_64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/o/openssl-3.5.9-1.el9_9.x86_64.rpm",
+      "nevra": "openssl-1:3.5.10-1.el9_9.x86_64",
+      "filename": "openssl-3.5.10-1.el9_9.x86_64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/o/openssl-3.5.10-1.el9_9.x86_64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 1573955,
-      "sha256": "963adf14327b5da8b831ac9ac31cecdf200c84ab18bdd009f2dd4f5ed70ff603",
+      "size": 1577067,
+      "sha256": "3c254ef9d90dfe1b0572b10a2338e0f6b5ae85fd6a916e6b6134d89abdb1d4a2",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "openssl-3.5.9-1.el9_9.src.rpm"
+      "source_rpm": "openssl-3.5.10-1.el9_9.src.rpm"
     },
     {
       "name": "openssl-fips-provider",
@@ -900,17 +900,17 @@
     {
       "name": "openssl-libs",
       "epoch": 1,
-      "version": "3.5.9",
+      "version": "3.5.10",
       "release": "1.el9_9",
       "architecture": "x86_64",
-      "nevra": "openssl-libs-1:3.5.9-1.el9_9.x86_64",
-      "filename": "openssl-libs-3.5.9-1.el9_9.x86_64.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/o/openssl-libs-3.5.9-1.el9_9.x86_64.rpm",
+      "nevra": "openssl-libs-1:3.5.10-1.el9_9.x86_64",
+      "filename": "openssl-libs-3.5.10-1.el9_9.x86_64.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/os/Packages/o/openssl-libs-3.5.10-1.el9_9.x86_64.rpm",
       "repository": "ubi-9-baseos-rpms",
-      "size": 2433313,
-      "sha256": "9dfcbcd7ae9f4cb076315411077e25077a6d492d8391b8ef8584c3e9b0c3446b",
+      "size": 2442014,
+      "sha256": "060d468c4132dd45abb1f56b61fce22269d094846938e85e6cc8f87f6f857596",
       "signing_key_fingerprint": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
-      "source_rpm": "openssl-3.5.9-1.el9_9.src.rpm"
+      "source_rpm": "openssl-3.5.10-1.el9_9.src.rpm"
     },
     {
       "name": "p11-kit",
@@ -1307,11 +1307,11 @@
       "sha256": "13cf181788f4a15ae91dcc906f79c4f0f796c0534926b7938cf2a91f182e8b4f"
     },
     {
-      "filename": "dbus-1.12.20-10.el9.src.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9.src.rpm",
+      "filename": "dbus-1.12.20-10.el9_9.1.src.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/d/dbus-1.12.20-10.el9_9.1.src.rpm",
       "repository": "ubi-9-baseos-source-rpms",
-      "size": 2150610,
-      "sha256": "d88039380a8ddb931ee40f6e4465e77265c6b6ad9c9bd2a6d5cee23778a24313"
+      "size": 2153827,
+      "sha256": "777f8dd415f81703f8ddcea307ade7a013e7207d40f300747110adf2afa3a038"
     },
     {
       "filename": "dbus-broker-28-10.el9_9.src.rpm",
@@ -1349,11 +1349,11 @@
       "sha256": "2b68dc5e93cbbf5151bfb7ecc436571c6f3cff0fee5d671bb41251e281e108c5"
     },
     {
-      "filename": "glibc-2.34-290.el9_9.src.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/glibc-2.34-290.el9_9.src.rpm",
+      "filename": "glibc-2.34-290.el9_9.2.src.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/g/glibc-2.34-290.el9_9.2.src.rpm",
       "repository": "ubi-9-baseos-source-rpms",
-      "size": 20524270,
-      "sha256": "341a60277f0acd08c83da9051a513124280d617425e7e68747d27cb85ac285aa"
+      "size": 20530003,
+      "sha256": "9416be5e03a730befdca057f06db0eb1c056ec23fa9d46e88e7b9a59af440353"
     },
     {
       "filename": "gmp-6.2.0-13.el9.src.rpm",
@@ -1517,11 +1517,11 @@
       "sha256": "e05488bb3a53e87be5095d92481ebc267208131ea7c0108db2a7f2997e907ff8"
     },
     {
-      "filename": "openssl-3.5.9-1.el9_9.src.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.9-1.el9_9.src.rpm",
+      "filename": "openssl-3.5.10-1.el9_9.src.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/o/openssl-3.5.10-1.el9_9.src.rpm",
       "repository": "ubi-9-baseos-source-rpms",
-      "size": 54059665,
-      "sha256": "260f03b85c0f0b1169b4a5ac67afe7a8b1537ef9f3153ffc637d498a56a9ef6a"
+      "size": 54205691,
+      "sha256": "b998618b7537c534c7cbb97c71c85307f09733052f1246b07c422ec2be673bc4"
     },
     {
       "filename": "openssl-fips-provider-3.0.7-11.el9_8.src.rpm",
@@ -1636,11 +1636,11 @@
       "sha256": "e47b884c132983fd0cc40c761de72e1a34ada9ee395cfe50997f9fb9257669d8"
     },
     {
-      "filename": "zstd-1.5.5-1.el9.src.rpm",
-      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zstd-1.5.5-1.el9.src.rpm",
+      "filename": "zstd-1.5.5-1.el9_9.1.src.rpm",
+      "url": "https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi9/9/x86_64/baseos/source/SRPMS/Packages/z/zstd-1.5.5-1.el9_9.1.src.rpm",
       "repository": "ubi-9-baseos-source-rpms",
-      "size": 2378112,
-      "sha256": "922957570bae59b0a45bd9d96ce804c65c6c3260f50198f40804d95ffb0db65e"
+      "size": 2387514,
+      "sha256": "bbe5d09aed0d84e86157fb0f9d42aa36f4e1e21e474b5a02b858f6d6fe3e513a"
     }
   ]
 }
