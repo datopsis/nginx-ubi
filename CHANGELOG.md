@@ -8,6 +8,16 @@ but container releases use the upstream-derived format documented in
 
 ## [Unreleased]
 
+### Added
+
+- Default `hybrid-pq` and selectable `classical-compat` crypto profiles with
+  fail-closed startup rendering, TLS 1.3 ingress/upstream policy, selected-group
+  logs and native negotiated-group tests. Reserve unavailable `cnsa2`.
+- Isolated outside-client TLS 1.2 listener with explicit opt-in, disabled by
+  default; internal listeners/upstreams retain TLS 1.3.
+- Generic Trino hybrid TLS ingress to a loopback-only HTTP backend, preserving
+  JWT and secure-proxy headers, with namespace/exposure and identity rehearsals.
+
 ### Fixed
 
 - Refresh both native UBI RPM locks for glibc 2.34-290.el9_9.2, OpenSSL

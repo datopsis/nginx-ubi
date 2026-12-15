@@ -295,15 +295,20 @@ wait_for_tls "${termination_url}/healthz" "${evidence}/ingress-ca/ca.crt" \
     "${termination}" --resolve "localhost:${termination_port}:127.0.0.1"
 assert_process_security "${termination}"
 
-for tls_version in 1.2 1.3; do
-    test "$(curl --fail --silent --show-error \
-        --tlsv${tls_version} --tls-max "${tls_version}" \
-        --cacert "${evidence}/ingress-ca/ca.crt" \
-        --resolve "localhost:${termination_port}:127.0.0.1" \
-        --header "X-Request-ID: tls.valid-${tls_version}" \
-        "${termination_url}/")" = static-profile-ok
-done
+test "$(curl --fail --silent --show-error \
+    --tlsv1.3 --tls-max 1.3 \
+    --cacert "${evidence}/ingress-ca/ca.crt" \
+    --resolve "localhost:${termination_port}:127.0.0.1" \
+    --header "X-Request-ID: tls.valid-1.3" \
+    "${termination_url}/")" = static-profile-ok
 # Requirements: L3-TLS-001
+if curl --silent --show-error --tlsv1.2 --tls-max 1.2 \
+    --cacert "${evidence}/ingress-ca/ca.crt" \
+    --resolve "localhost:${termination_port}:127.0.0.1" \
+    --output "${null_device}" "${termination_url}/" 2>/dev/null; then
+    echo "TLS 1.2 unexpectedly succeeded on the default listener" >&2
+    exit 1
+fi
 if curl --silent --show-error --tls-max 1.1 \
     --cacert "${evidence}/ingress-ca/ca.crt" \
     --resolve "localhost:${termination_port}:127.0.0.1" \
@@ -329,6 +334,74 @@ if grep -Eq 'BEGIN .*PRIVATE KEY|client\.test' <<< "${termination_logs}"; then
     echo "TLS termination logs exposed private-key or client identity data" >&2
     exit 1
 fi
+
+for unavailable in unknown cnsa2; do
+    if "${runtime}" run --rm --read-only --cap-drop ALL \
+        --security-opt "${no_new_privileges}" \
+        --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777 \
+        --env "NGINX_CRYPTO_PROFILE=${unavailable}" "${image}" -t; then
+        echo "Unavailable crypto profile started" >&2; exit 1
+    fi
+done
+# Fresh verified operations use the image's pinned OpenSSL 3.5, not host OpenSSL.
+probe_group() {
+    local name=$1 group=$2 expected=$3 port=${4:-8443}
+    local output
+    output=$(printf 'GET / HTTP/1.1\r\nHost: localhost\r\nX-Request-ID: pq.%s\r\nConnection: close\r\n\r\n' "${expected}" \
+        | "${runtime}" run --rm --interactive --read-only --cap-drop ALL \
+            --security-opt "${no_new_privileges}" --network "container:${name}" \
+            --volume "${evidence}/ingress-ca/ca.crt:/trust/ca.crt:ro" \
+            --entrypoint openssl "${image}" s_client -connect "127.0.0.1:${port}" \
+            -servername localhost -verify_hostname localhost -verify_return_error \
+            -CAfile /trust/ca.crt -tls1_3 -groups "${group}" -brief -ign_eof 2>&1)
+    grep -Fq 'Protocol version: TLSv1.3' <<< "${output}"
+    grep -Eq "(Negotiated TLS1.3 group|Peer Temp Key|Server Temp Key): ${expected}([, ]|$)" <<< "${output}"
+    grep -Fq 'static-profile-ok' <<< "${output}"
+    echo "PASS ${runtime} ${name} negotiated TLSv1.3 group=${expected}"
+    echo "${output}"
+}
+probe_group "${termination}" X25519MLKEM768:X25519 X25519MLKEM768
+probe_group "${termination}" X25519 X25519
+# Keep the existing container names and cleanup boundary; recreate after each policy.
+"${runtime}" rm --force "${missing_key}" >/dev/null 2>&1 || true
+run_restricted "${missing_key}" 11003 \
+    "${examples_dir}/tls-termination/nginx.conf" "${evidence}/ingress" \
+    --env NGINX_CRYPTO_PROFILE=classical-compat \
+    --volume "${script_dir}/fixtures/profile-site:/srv/www:ro"
+"${runtime}" exec "${missing_key}" nginx -t -q
+probe_group "${missing_key}" X25519MLKEM768:X25519 X25519
+if "${runtime}" run --rm --read-only --cap-drop ALL \
+    --security-opt "${no_new_privileges}" --network "container:${missing_key}" \
+    --volume "${evidence}/ingress-ca/ca.crt:/trust/ca.crt:ro" \
+    --entrypoint openssl "${image}" s_client -connect 127.0.0.1:8443 \
+    -CAfile /trust/ca.crt -verify_return_error -tls1_3 -groups X25519MLKEM768 \
+    </dev/null >/dev/null 2>&1; then
+    echo 'classical-compat accepted hybrid-only client' >&2; exit 1
+fi
+"${runtime}" rm --force "${missing_key}" >/dev/null
+for legacy_policy in off on; do
+    run_restricted "${missing_key}" 11003 \
+        "${examples_dir}/legacy-outside/nginx.conf" "${evidence}/ingress" \
+        --env "NGINX_LEGACY_TLS12=${legacy_policy}" \
+        --volume "${script_dir}/fixtures/profile-site:/srv/www:ro"
+    "${runtime}" exec "${missing_key}" nginx -t -q
+    probe_group "${missing_key}" X25519MLKEM768 X25519MLKEM768
+    for listener in 8443 9443; do
+        if "${runtime}" run --rm --read-only --cap-drop ALL \
+            --security-opt "${no_new_privileges}" --network "container:${missing_key}" \
+            --volume "${evidence}/ingress-ca/ca.crt:/trust/ca.crt:ro" \
+            --entrypoint openssl "${image}" s_client -connect "127.0.0.1:${listener}" \
+            -servername localhost -verify_hostname localhost -verify_return_error \
+            -CAfile /trust/ca.crt -tls1_2 -brief </dev/null >"${evidence}/legacy.log" 2>&1; then
+            test "${legacy_policy}:${listener}" = on:9443
+            grep -Fq 'Protocol version: TLSv1.2' "${evidence}/legacy.log"
+            echo 'PASS explicit outside TLSv1.2 exception on 9443'
+        else
+            test "${legacy_policy}:${listener}" != on:9443
+        fi
+    done
+    "${runtime}" rm --force "${missing_key}" >/dev/null
+done
 
 # Requirements: L3-TLS-006
 old_serial=$("${openssl}" x509 -in "${evidence}/ingress/server.crt" \
@@ -426,6 +499,9 @@ assert_process_security "${proxy}"
 proxy_response=$(curl --fail --silent --show-error \
     --header 'X-Request-ID: upstream-tls.valid-1' "${proxy_url}/application")
 grep -Fq '"request_id":"upstream-tls.valid-1"' <<< "${proxy_response}"
+grep -Fq '"tls_protocol":"TLSv1.3"' <<< "${proxy_response}"
+grep -Fq '"tls_group":"X25519MLKEM768"' <<< "${proxy_response}"
+echo "PASS actual nginx upstream request: ${proxy_response}"
 proxy_logs=$("${runtime}" logs "${proxy}" 2>&1)
 printf '%s\n' "${proxy_logs}" | "${python}" \
     "${script_dir}/validate_profile_logs.py" \

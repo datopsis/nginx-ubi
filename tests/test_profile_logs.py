@@ -124,6 +124,7 @@ class ProfileLogTests(unittest.TestCase):
         tls = {
             "tls_protocol": "TLSv1.3",
             "tls_cipher": "TLS_AES_256_GCM_SHA384",
+            "tls_group": "X25519MLKEM768",
             "tls_server_name": "localhost",
             "tls_session_reused": ".",
             "tls_client_verify": "SUCCESS",
@@ -139,6 +140,8 @@ class ProfileLogTests(unittest.TestCase):
         for changes in (
             {"tls_protocol": "TLSv1.1"},
             {"tls_cipher": ""},
+            {"tls_group": ""},
+            {"tls_group": "unknown"},
             {"tls_client_verify": "unexpected"},
         ):
             with self.subTest(changes=changes):

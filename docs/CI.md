@@ -273,7 +273,7 @@ The implemented image pipeline performs:
    static-serving and reverse-proxy defaults, structured JSON events,
    correlation IDs, query exclusion, forwarded headers, method and path denial,
    and upstream failure. The TLS suite generates ephemeral CAs and leaf
-   certificates to test TLS 1.2/1.3, mTLS, leaf renewal, hostname and chain
+   certificates to test TLS 1.3, mTLS, leaf renewal, hostname and chain
    verification, client and upstream CRL enforcement, overlapping-CA trust
    rotation, lifecycle deadline monitoring, negative trust cases, and secret-
    safe diagnostics.

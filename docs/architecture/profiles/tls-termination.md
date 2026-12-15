@@ -5,7 +5,7 @@
 
 ![Request path for the TLS termination profile: client to nginx to /srv/www, with the proxy listening on 8443.](tls-termination.svg)
 
-Terminates TLS 1.2 and 1.3 using an operator-provided certificate and key mounted read-only.
+Terminates TLS 1.3 with a selected crypto profile using an operator-provided certificate and key mounted read-only.
 
 Configuration: [`examples/profiles/tls-termination/nginx.conf`](../../../examples/profiles/tls-termination/nginx.conf)
 
@@ -20,7 +20,7 @@ records the path and never the query string.
 
 ## What the tests qualify
 
-- TLS 1.2 and 1.3 accepted, TLS 1.1 rejected
+- TLS 1.3 accepted; TLS 1.2 and older rejected by default
 - an untrusted chain is rejected
 - leaf renewal is picked up
 - no key material or client identity appears in any log

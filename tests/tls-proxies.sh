@@ -68,16 +68,24 @@ start_pair() {
 stop_pair() {
     "${runtime}" logs "${proxy}" > "${evidence}/proxy.log" 2>&1
     # No request bodies, query secrets or private PEM material in either log stream.
-    if grep -E 'query-private|body-private|BEGIN .*PRIVATE KEY' "${evidence}/proxy.log"; then
+    if grep -E 'query-private|body-private|fixture-jwt-private|BEGIN .*PRIVATE KEY' "${evidence}/proxy.log"; then
         return 1
+    fi
+    if grep -Fq '"status":200' "${evidence}/proxy.log"; then
+        grep -F '"request_id":"rehearsal.valid"' "${evidence}/proxy.log" \
+            | grep -F '"tls_protocol":"TLSv1.3"' \
+            | grep -F '"tls_group":"X25519MLKEM768"'
+        echo "PASS actual ${profile} operation negotiated TLSv1.3 X25519MLKEM768"
     fi
     "${runtime}" rm --force "${backend}" >/dev/null
     "${runtime}" rm --force "${proxy}" >/dev/null
 }
 
-for profile in lakekeeper sail; do
+for profile in lakekeeper sail trino; do
     if test "${profile}" = lakekeeper; then
         host=catalog; port=8181; backend_port=8182
+    elif test "${profile}" = trino; then
+        host=trino; port=8443; backend_port=8081
     else
         host=sail; port=50051; backend_port=50052
     fi
@@ -90,7 +98,7 @@ for profile in lakekeeper sail; do
         "$("${runtime}" exec "${backend}" readlink /proc/self/ns/net)"
     echo "PASS ${profile} shared network namespace and separate key mounts"
     "${runtime}" exec "${backend}" /fixture/fixture listeners "${port}" "${backend_port}"
-    check ok tls12
+    check protocol tls12
     check ok tls13
     run_client plaintext "${host}:${port}" http1
     # IPv6 listener is TLS-only too, even though the test bridge is IPv4.
@@ -104,6 +112,7 @@ for profile in lakekeeper sail; do
     run_client probe "${host}:${port}" open
     run_client probe "${host}:${backend_port}" closed
     for closed_port in 8080 8443 9000; do
+        test "${closed_port}" = "${port}" && continue
         run_client probe "${host}:${closed_port}" closed
     done
     "${runtime}" exec "${backend}" /fixture/fixture probe "[::1]:${backend_port}" closed

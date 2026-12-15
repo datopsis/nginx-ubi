@@ -65,7 +65,7 @@ func pki(dir string) {
 	der, e = x509.CreateCertificate(rand.Reader, &other, &other, &otherKey.PublicKey, otherKey)
 	must(e)
 	write(filepath.Join(dir, "public/wrong-ca.crt"), pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der}), 0644)
-	for _, host := range []string{"catalog", "sail"} {
+	for _, host := range []string{"catalog", "sail", "trino"} {
 		for _, kind := range []string{"valid", "expired", "wrong-san", "wrong-issuer"} {
 			leafKey, e := rsa.GenerateKey(rand.Reader, 2048)
 			must(e)
@@ -106,6 +106,9 @@ func framed(b []byte) []byte {
 func serve(profile string) {
 	protocols := new(http.Protocols)
 	port := "8182"
+	if profile == "trino" {
+		port = "8081"
+	}
 	if profile == "sail" {
 		protocols.SetUnencryptedHTTP2(true)
 		port = "50052"
@@ -118,13 +121,13 @@ func serve(profile string) {
 			http.Error(w, "body", 400)
 			return
 		}
-		if profile == "lakekeeper" {
+		if profile != "sail" {
 			if r.ProtoMajor != 1 || r.ProtoMinor != 1 {
 				http.Error(w, "HTTP/1.1 required", 400)
 				return
 			}
 			w.Header().Set("Content-Type", "application/json")
-			must(json.NewEncoder(w).Encode(map[string]string{"method": r.Method, "uri": r.RequestURI, "host": r.Host, "body": string(body), "proto": r.Header.Get("X-Forwarded-Proto"), "forwarded": r.Header.Get("Forwarded"), "xff": r.Header.Get("X-Forwarded-For"), "request_id": r.Header.Get("X-Request-ID")}))
+			must(json.NewEncoder(w).Encode(map[string]string{"method": r.Method, "uri": r.RequestURI, "host": r.Host, "body": string(body), "authorization": r.Header.Get("Authorization"), "forwarded_host": r.Header.Get("X-Forwarded-Host"), "forwarded_port": r.Header.Get("X-Forwarded-Port"), "proto": r.Header.Get("X-Forwarded-Proto"), "forwarded": r.Header.Get("Forwarded"), "xff": r.Header.Get("X-Forwarded-For"), "request_id": r.Header.Get("X-Request-ID")}))
 			return
 		}
 		if r.ProtoMajor != 2 || r.Method != "POST" || r.Header.Get("Content-Type") != "application/grpc" || r.Header.Get("Te") != "trailers" || !bytes.Equal(body, framed(nil)) {
@@ -203,7 +206,10 @@ func check(profile, origin, caFile, expected, mode string) {
 	req.Header.Set("X-Forwarded-For", "spoofed")
 	req.Header.Set("X-Forwarded-Proto", "http")
 	req.Header.Set("Forwarded", "for=spoofed")
+	req.Header.Set("X-Forwarded-Host", "spoofed")
+	req.Header.Set("X-Forwarded-Port", "1")
 	req.Header.Set("X-Request-ID", "rehearsal.valid")
+	req.Header.Set("Authorization", "Bearer fixture-jwt-private")
 	if profile == "sail" {
 		req.Header.Set("Content-Type", "application/grpc")
 		req.Header.Set("Te", "trailers")
@@ -219,6 +225,8 @@ func check(profile, origin, caFile, expected, mode string) {
 		var hostname x509.HostnameError
 		var invalid x509.CertificateInvalidError
 		switch expected {
+		case "protocol":
+			require(strings.Contains(e.Error(), "protocol version"), "expected protocol rejection: "+e.Error())
 		case "ca":
 			require(errors.As(e, &unknown), "expected unknown CA: "+e.Error())
 		case "hostname":
@@ -235,9 +243,13 @@ func check(profile, origin, caFile, expected, mode string) {
 	defer resp.Body.Close()
 	require(resp.StatusCode == 200, "unexpected HTTP status: "+resp.Status)
 	require(resp.TLS != nil && len(resp.TLS.VerifiedChains) > 0, "missing verified TLS chain")
-	if profile == "lakekeeper" {
+	require(resp.TLS.Version == tls.VersionTLS13, "expected TLS 1.3")
+	if profile != "sail" {
 		var echo map[string]string
 		must(json.NewDecoder(resp.Body).Decode(&echo))
+		if profile == "trino" {
+			require(echo["authorization"] == "Bearer fixture-jwt-private" && echo["forwarded_host"] == req.URL.Host && echo["forwarded_port"] == "8443", "Trino secure-proxy headers incorrect")
+		}
 		require(echo["method"] == "POST" && echo["uri"] == path && echo["body"] == string(payload) && echo["host"] == req.URL.Host, "HTTP request altered")
 		require(echo["proto"] == "https" && echo["forwarded"] == "" && echo["xff"] != "spoofed" && net.ParseIP(echo["xff"]) != nil && echo["request_id"] == "rehearsal.valid", "forwarding headers incorrect")
 	} else {

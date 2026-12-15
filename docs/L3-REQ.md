@@ -139,8 +139,9 @@ Test.
 ## Transport security
 
 ### L3-TLS-001
-**Parent.** L2-TLS-003 — Ingress SHALL accept TLS 1.2 and 1.3 and SHALL reject
-TLS 1.1. **Verification.** Test.
+**Parent.** L2-TLS-003 — Ingress SHALL accept TLS 1.3 and SHALL reject TLS 1.2 and older
+by default. TLS 1.2 SHALL require an explicit isolated outside-client listener
+exception and SHALL NOT be used for internal service traffic. **Verification.** Test.
 
 ### L3-TLS-002
 **Parent.** L2-TLS-003 — An untrusted certificate chain SHALL be rejected.

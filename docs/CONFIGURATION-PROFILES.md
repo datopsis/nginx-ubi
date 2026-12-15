@@ -521,12 +521,13 @@ sensitive when choosing log-reader access.
 [`examples/profiles/tls-termination/nginx.conf`](../examples/profiles/tls-termination/nginx.conf)
 serves the static profile over port `8443`. Mount the ordered server certificate
 chain as `/etc/nginx/tls/server.crt` and its matching private key as
-`/etc/nginx/tls/server.key`. The profile permits TLS 1.2 and 1.3, restricts TLS
-1.2 to ECDHE-RSA AEAD suites, disables session tickets, and adds HSTS without
-claiming control over subdomains. TLS 1.3 cipher selection belongs to the
-linked OpenSSL implementation and exact platform cryptographic policy.
+`/etc/nginx/tls/server.key`. The profile defaults to TLS 1.3 via
+[named crypto profiles](CRYPTO-PROFILES.md), disables session tickets, and adds
+HSTS without claiming control over subdomains. The selected profile renders
+ordered groups and TLS 1.3 suites; the linked OpenSSL/provider validates them.
+TLS 1.2 requires the separate explicit outside-client listener exception.
 
-TLS access events add `tls_protocol`, `tls_cipher`, `tls_server_name`,
+TLS access events add `tls_protocol`, `tls_cipher`, `tls_group`, `tls_server_name`,
 `tls_session_reused`, and `tls_client_verify`. They deliberately exclude
 certificate subjects, issuers, serials, fingerprints, and certificate content.
 
@@ -543,7 +544,7 @@ certificate to application permissions remains a deployment-specific control.
 ## Verified HTTPS upstream
 
 [`examples/profiles/tls-upstream/nginx.conf`](../examples/profiles/tls-upstream/nginx.conf)
-extends the reverse proxy with TLS 1.2/1.3, chain verification, hostname
+extends the reverse proxy with TLS 1.3, chain verification, hostname
 verification, SNI, and a bounded verification depth. Its example identity is
 `backend.test`; copy the file and change `server`, `proxy_set_header Host`, and
 `proxy_ssl_name` together to the reviewed service identity. Mount only the
@@ -604,7 +605,7 @@ Apply `--read-only`, `--cap-drop ALL`, `--security-opt no-new-privileges`, and
 The backend gets its own application secrets and public CA, never the proxy key.
 The proxy gets no database or AWS credentials. Pin both images by immutable digest.
 
-Both profiles listen only with TLS 1.2/1.3, on IPv4 and IPv6. There is no
+Both profiles listen only with TLS 1.3, on IPv4 and IPv6. There is no
 plaintext listener, plaintext health endpoint, or HTTP-to-HTTPS redirect.
 NGINX can return a protocol-error `400` for cleartext sent to a TLS port; that
 response contains no application data and is not forwarded. Readiness must use
@@ -642,7 +643,7 @@ only to `127.0.0.1` in their proxy's namespace. No fixture package enters the
 image. CA keys exist only in the generator's memory; fresh short-lived leaves
 and roots are deleted on exit and never uploaded.
 
-The same CI assertions run on AMD64 and ARM64: trusted TLS 1.2/1.3 requests;
+The same CI assertions run on AMD64 and ARM64: trusted TLS 1.3 requests;
 REST forwarding; 128 ordered gRPC messages (over 4 MiB), including a 65-second
 idle gap and an early first message; success and error trailers; cleartext
 rejection on both address families and cleartext HTTP/2 rejection for Sail; wrong client CA, wrong server issuer,
@@ -691,3 +692,9 @@ positive, negative, forwarding-header, correlation-ID, query-exclusion,
 upstream-failure, certificate, structured-log, and restricted-runtime checks.
 These harnesses do not qualify a deployment's CA operations, DNS, network
 policy, collector, retention, capacity, or host security controls.
+
+## Crypto profiles and Trino ingress
+
+All shipped profiles consume the startup-rendered crypto policy. See
+[crypto profiles](CRYPTO-PROFILES.md) for the single profile selector, isolated
+outside TLS 1.2 opt-in, negotiated-group evidence and the Trino loopback ingress.

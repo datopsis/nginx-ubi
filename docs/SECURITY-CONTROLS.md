@@ -79,7 +79,7 @@ what remains for the system owner.
 | Least privilege and isolation | UID `999:0`, high ports, no privileged entrypoint, no package manager in final image. | Rootless runtime, dedicated account, drop all capabilities, no new privileges, seccomp, SELinux, read-only root, narrow mounts. | Image config, `/proc` status, mount/capability inspection, SELinux/runtime record, negative writes. |
 | Secure configuration and change control | Reviewed baseline and tested examples; configuration test and reload interface. | Approve and hash mounted files; protect writers; stage, validate, reload, monitor, and roll back. | Configuration digest/review, `nginx -t`, functional/negative tests, change ticket and rollback result. |
 | Identification, authentication, and authorization | Does not invent application identity; can enforce mTLS in a qualified profile. | Application identity, trusted proxy chain, PKI, secret store, administrator RBAC, and break-glass controls. | Architecture/data-flow review, identity configuration, certificate tests, access review. |
-| Communications protection | Tested preview TLS 1.2/1.3 ingress, mTLS, verified upstream, CRL, and trust-rotation examples. | Production certificates/keys/trust, CA operations, alert delivery, firewall and egress policy, approved termination boundary. | TLS scans and negative tests, key permissions, expiry/rotation evidence, network rules. |
+| Communications protection | Tested preview TLS 1.3 ingress, mTLS, verified upstream, CRL, and trust-rotation examples. | Production certificates/keys/trust, CA operations, alert delivery, firewall and egress policy, approved termination boundary. | TLS scans and negative tests, key permissions, expiry/rotation evidence, network rules. |
 | Audit and accountability | Access/error streams, reviewed structured fields, health-log suppression, sensitive-data rules. | Journald/collector/SIEM, time sync, access, forwarding, capacity, retention, alerting, integrity protection, disposal. | Sample events, schema/config digest, journal/collector settings, failure and access tests. |
 | Vulnerability and flaw remediation | Scheduled independent scans, full inventory, advisory triage, rebuild and exception policy. | Host/platform scanning, deployment exposure analysis, promotion cadence, patch window, incident process. | Scanner/tool/database metadata, vendor advisory analysis, owner/expiry, rebuilt digest. |
 | Resource protection and availability | Small image, bounded writable-path contract, health metadata, graceful stop signal. | CPU/memory/PID/file/tmpfs/connection limits, external rate and DDoS controls, redundancy, capacity and failure tests. | Runtime limits, load/soak results, restart/health/shutdown tests, alerts. |
@@ -164,7 +164,7 @@ TLS protocol configuration is not a FIPS claim. FIPS status depends on the
 host mode, exact cryptographic modules and validations, NGINX linkage and code
 paths, certificate algorithms, and complete deployed boundary. The first
 release will state that boundary and evidence gaps rather than infer validation
-from UBI 9 or TLS 1.2/1.3.
+from UBI 9 or TLS 1.3.
 
 ## Authoritative references
 

@@ -45,7 +45,7 @@ jobs:
         run: >-
           python -m unittest
           tests.test_artifacts tests.test_assembly_isolation tests.test_components
-          tests.test_control_model tests.test_diagrams
+          tests.test_control_model tests.test_crypto_profiles tests.test_diagrams
           tests.test_nginx_features tests.test_profile_logs
           tests.test_input_drift tests.test_profile_policy tests.test_release_tag
           tests.test_tls_material tests.test_transfer -v
@@ -184,7 +184,7 @@ jobs:
           IMAGE: ${{ env.TEST_IMAGE }}
         run: bash tests/tls.sh
 
-      - name: Rehearse Lakekeeper and Sail TLS proxies
+      - name: Rehearse Lakekeeper, Sail and Trino TLS proxies
         env:
           CONTAINER_RUNTIME: podman
           IMAGE: ${{ env.TEST_IMAGE }}
