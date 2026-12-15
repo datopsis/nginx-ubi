@@ -8,7 +8,8 @@ It is image-level evidence, not yet a supported-platform or release claim.
 
 ## Startup and diagnostics
 
-NGINX is PID 1 and starts directly as UID/GID `999:0`. There is no root phase,
+The non-root profile renderer validates configuration, then execs NGINX as PID 1
+([crypto policy](CRYPTO-PROFILES.md)). Both run as UID/GID `999:0`. There is no root phase,
 privilege-changing entrypoint, or startup script that edits mounted files. An
 orchestrator may assign another non-root UID with primary group 0; the runtime
 still receives no capabilities and cannot gain new privileges.

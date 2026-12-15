@@ -54,6 +54,9 @@ COPY --chown=0:0 --chmod=0644 container/nginx.conf /etc/nginx/nginx.conf
 COPY --chown=0:0 --chmod=0644 container/conf.d/default.conf /etc/nginx/conf.d/default.conf
 COPY --chown=0:0 --chmod=0644 container/html/index.html /usr/share/nginx/html/index.html
 
+COPY --chown=0:0 --chmod=0644 container/crypto-profiles/ /etc/nginx/crypto-profiles/
+COPY --chown=0:0 --chmod=0755 container/entrypoint.sh /usr/local/bin/nginx-entrypoint
+
 ENV LANG="C.UTF-8" \
     TZ="UTC"
 
@@ -67,5 +70,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
 
 STOPSIGNAL SIGQUIT
 
-ENTRYPOINT ["nginx"]
+ENTRYPOINT ["/usr/local/bin/nginx-entrypoint"]
 CMD ["-g", "daemon off;"]

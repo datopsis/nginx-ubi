@@ -76,7 +76,7 @@ content. Mount them read-only and make them readable by the runtime identity
 without starting the container as root. TLS logging should support protocol,
 cipher, requested server name, session reuse, and verification result.
 
-The qualified preview examples implement TLS 1.2/1.3 ingress termination,
+The qualified preview examples implement TLS 1.3 ingress termination,
 mandatory client-certificate authentication, and HTTPS upstream hostname and
 chain verification. Their automated rehearsal generates all CA and leaf key
 material outside the repository, rejects legacy protocol and untrusted-chain

@@ -105,7 +105,8 @@ normal overlap process.
 
 ## Cryptographic-policy boundary
 
-The profiles constrain protocol versions and TLS 1.2 cipher suites, but the
+The [named crypto profiles](CRYPTO-PROFILES.md) constrain TLS 1.3 protocols,
+groups and suites (TLS 1.2 only on an explicit outside-client listener), but the
 effective algorithms, providers, implementation validation, and system-wide
 policy depend on the exact UBI libraries, host/runtime, and deployment mode.
 Record the image digest, NGINX build output, RPM manifest, negotiated protocol
@@ -122,7 +123,7 @@ and [`proxy_ssl_crl`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#
 
 ## Phase A loopback exception
 
-For the [Lakekeeper and Sail fronts](CONFIGURATION-PROFILES.md#lakekeeper-and-sail-tls-fronts-phase-a),
+For Trino ingress and the [Lakekeeper and Sail fronts](CONFIGURATION-PROFILES.md#lakekeeper-and-sail-tls-fronts-phase-a),
 plaintext proxy-to-backend traffic is permitted ONLY over `127.0.0.1` inside
 one shared network namespace; the backend container shares the proxy's
 namespace. A plaintext hop across any network, including a private bridge,

@@ -278,3 +278,5 @@ Datopsis-authored packaging code and documentation are licensed under the
 [Apache License 2.0](LICENSE). NGINX, Red Hat UBI, and installed components
 retain their respective licenses and terms; see
 [third-party software and terms](THIRD_PARTY_NOTICES.md).
+
+Crypto policy: [named profiles, hybrid PQ and Trino ingress](docs/CRYPTO-PROFILES.md).

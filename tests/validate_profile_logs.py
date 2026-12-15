@@ -46,6 +46,7 @@ LIMIT_CONN_RESULTS = {"PASSED", "REJECTED", "REJECTED_DRY_RUN", "NOT_EVALUATED"}
 TLS_FIELDS = {
     "tls_protocol",
     "tls_cipher",
+    "tls_group",
     "tls_server_name",
     "tls_session_reused",
     "tls_client_verify",
@@ -180,6 +181,8 @@ def parse_events(
                     fail(f"{field} must be a JSON string")
             if event["tls_protocol"] not in {"TLSv1.2", "TLSv1.3"}:
                 fail("tls_protocol is outside the qualified versions")
+            if event["tls_group"] not in {"X25519MLKEM768", "X25519", "prime256v1", "secp256r1"}:
+                fail("tls_group is unknown or absent")
             if not event["tls_cipher"]:
                 fail("tls_cipher must be a non-empty JSON string")
             client_verify = event["tls_client_verify"]

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" role="img" aria-labelledby="title desc">
+  <title id="title">Crypto profiles and Trino ingress</title>
+  <desc id="desc">The non-root renderer reads a single named profile, validates it and writes private temporary includes before NGINX starts. Clients negotiate hybrid TLS 1.3 with NGINX on port 8443. NGINX forwards JWT and trusted forwarded headers to Trino on loopback port 8081 in a shared network namespace. The backend is not reachable from the bridge.</desc>
+  <rect width="920" height="240" fill="#f6f8fa"/>
+  <g font-family="sans-serif" font-size="14" fill="#24292f">
+    <text x="24" y="28">NGINX_CRYPTO_PROFILE → validate → /tmp/nginx-crypto → nginx -T → exec NGINX</text>
+    <rect x="380" y="56" width="510" height="150" rx="8" fill="#ddf4ff" stroke="#0969da"/>
+    <text x="398" y="80">Shared network namespace; separate secret mounts</text>
+    <rect x="24" y="102" width="180" height="64" fill="#fff" stroke="#57606a"/>
+    <text x="40" y="138">Outside / SQL clients</text>
+    <text x="216" y="119">TLS 1.3 hybrid</text>
+    <text x="216" y="144">─────────→</text>
+    <rect x="402" y="102" width="160" height="64" fill="#fff" stroke="#57606a"/>
+    <text x="416" y="138">NGINX :8443</text>
+    <text x="573" y="119">JWT + headers</text>
+    <text x="573" y="144">────────→</text>
+    <rect x="704" y="102" width="166" height="64" fill="#fff" stroke="#57606a"/>
+    <text x="714" y="128">Trino HTTP only</text>
+    <text x="714" y="150">127.0.0.1:8081</text>
+    <text x="405" y="189">No bridge/host backend access; Trino validates JWT</text>
+    <text x="24" y="224">hybrid-pq default • classical-compat explicit • cnsa2 unavailable • TLS 1.2 only on opt-in outside :9443</text>
+  </g>
+</svg>

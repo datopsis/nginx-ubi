@@ -155,12 +155,12 @@ Composite L1 requirements are excluded from the count: they are verified through
 | `L3-SUP-006` | T | `L2-SUP-001` | — | `tests.test_components.test_lock_hash_drift_is_rejected`<br>`tests.test_components.test_repository_inventory_covers_both_reviewed_locks`<br>`tests.test_components.test_rpm_headers_must_match_the_reviewed_metadata` | covered |
 | `L3-SUP-007` | T | `L2-SUP-002` | — | `tests.test_artifacts.test_tampered_missing_unexpected_and_wrong_lock_bundles_fail_closed`<br>`tests/rpm-bundle-negative.py:2` | covered |
 | `L3-SUP-008` | T | `L2-SUP-003` | — | `tests/hermetic-build-negative.sh:2` | covered |
-| `L3-TLS-001` | T | `L2-TLS-003` | — | `tests/tls.sh:306` | covered |
-| `L3-TLS-002` | T | `L2-TLS-003` | — | `tests/tls.sh:314` | covered |
-| `L3-TLS-003` | T | `L2-TLS-004` | — | `tests/tls.sh:366` | covered |
-| `L3-TLS-004` | T | `L2-TLS-002` | — | `tests/tls.sh:327` | covered |
+| `L3-TLS-001` | T | `L2-TLS-003` | — | `tests/tls.sh:304` | covered |
+| `L3-TLS-002` | T | `L2-TLS-003` | — | `tests/tls.sh:319` | covered |
+| `L3-TLS-003` | T | `L2-TLS-004` | — | `tests/tls.sh:439` | covered |
+| `L3-TLS-004` | T | `L2-TLS-002` | — | `tests/tls.sh:332` | covered |
 | `L3-TLS-005` | T | `L2-TLS-005` | — | `tests.test_tls_material.test_certificate_inspection_uses_public_metadata_only`<br>`tests.test_tls_material.test_crl_inspection_reports_warning`<br>`tests.test_tls_material.test_openssl_failure_is_fail_closed_without_stderr_leak` | covered |
-| `L3-TLS-006` | T | `L2-TLS-003` | — | `tests/tls.sh:333` | covered |
+| `L3-TLS-006` | T | `L2-TLS-003` | — | `tests/tls.sh:406` | covered |
 
 ## Non-requirements
 
