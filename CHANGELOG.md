@@ -20,6 +20,9 @@ but container releases use the upstream-derived format documented in
 
 ### Fixed
 
+- Refresh both native UBI RPM locks for expat 2.5.0-9.el9_9.11 and the
+  glibc family 2.34-290.el9_9.3; rebind the component inventory.
+
 - Refresh both native UBI RPM locks for glibc 2.34-290.el9_9.2, OpenSSL
   3.5.10-1.el9_9, D-Bus 1.12.20-10.el9_9.1, and libzstd
   1.5.5-1.el9_9.1; rebind the component inventory to the refreshed locks.
