@@ -20,6 +20,10 @@ but container releases use the upstream-derived format documented in
 
 ### Fixed
 
+- Refresh both native UBI RPM locks for shadow-utils 2:4.9-17.el9_9.1
+  and the systemd family 252-79.el9_9.4; rebind the component inventory.
+  The glibc family remains at the fixed 2.34-290.el9_9.3.
+
 - Refresh both native UBI RPM locks for expat 2.5.0-9.el9_9.11 and the
   glibc family 2.34-290.el9_9.3; rebind the component inventory.
 
