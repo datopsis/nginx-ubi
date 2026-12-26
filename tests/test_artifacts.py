@@ -4,6 +4,8 @@ import copy
 import io
 import importlib.util
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -390,6 +392,65 @@ class ArtifactLockTests(unittest.TestCase):
         self.assertEqual(destination.read_bytes(), b"rpm")
         self.assertEqual(opener.open.call_count, 2)
         sleep.assert_called_once_with(1)
+
+
+class ResolverDownloadTests(unittest.TestCase):
+    def test_resolver_retry_policy_with_mocked_curl(self) -> None:
+        script = Path(artifacts.__file__).with_name("download-source.sh")
+        cases = [
+            ([(22, "429"), (0, "200")], True),
+            ([(22, "503"), (0, "200")], True),
+            ([(7, "000"), (28, "000"), (0, "200")], True),
+            ([(22, "404")], False),
+            ([(22, "408")], False),
+            ([(60, "000")], False),
+            ([(28, "000")] * 3, False),
+            ([(22, "503")] * 3, False),
+        ]
+        for outcomes, success in cases:
+            with self.subTest(outcomes=outcomes), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                # The mock writes partial data even on errors to test cleanup.
+                curl = root / "curl"
+                curl.write_text(
+                    "#!/usr/bin/env python3\n"
+                    "import json, os, pathlib, sys\n"
+                    "root = pathlib.Path(os.environ['MOCK_ROOT'])\n"
+                    "calls = root / 'calls'\n"
+                    "index = len(calls.read_text().splitlines()) if calls.exists() else 0\n"
+                    "with calls.open('a') as handle:\n"
+                    "    handle.write(json.dumps(sys.argv[1:]) + '\\n')\n"
+                    "status, code = json.loads(os.environ['MOCK_OUTCOMES'])[index]\n"
+                    "pathlib.Path(sys.argv[sys.argv.index('--output') + 1]).write_bytes(b'rpm')\n"
+                    "print(code, end='')\n"
+                    "sys.exit(status)\n", encoding="utf-8",
+                )
+                curl.chmod(0o700)
+                sleep = root / "sleep"
+                sleep.write_text(
+                    '#!/usr/bin/env bash\nprintf "%s\\n" "$1" >> "$MOCK_ROOT/sleeps"\n',
+                    encoding="utf-8",
+                )
+                sleep.chmod(0o700)
+                environment = dict(os.environ, PATH=f"{root}:{os.environ['PATH']}",
+                                   MOCK_ROOT=str(root), MOCK_OUTCOMES=json.dumps(outcomes))
+                destination = root / "source.rpm"
+                result = subprocess.run(
+                    ["bash", str(script), "https://nginx.org/source.rpm", str(destination)],
+                    env=environment, capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(result.returncode == 0, success, result.stderr)
+                calls = (root / "calls").read_text().splitlines()
+                self.assertEqual(len(calls), len(outcomes))
+                for call in calls:
+                    arguments = json.loads(call)
+                    self.assertEqual(arguments[-1], "https://nginx.org/source.rpm")
+                    self.assertNotIn("--retry", arguments)
+                    self.assertIn("--speed-time", arguments)
+                sleeps = (root / "sleeps")
+                self.assertEqual(sleeps.read_text().splitlines() if sleeps.exists() else [],
+                                 [str(2 ** n) for n in range(len(outcomes) - 1)])
+                self.assertEqual(destination.exists(), success)
 
 
 class SeedDownloadTests(unittest.TestCase):
