@@ -4,33 +4,23 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import shutil
+import ssl
 import tempfile
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
+import artifacts
 from artifacts import LockError, validate_inputs, validate_url
 
 
-class ApprovedRedirectHandler(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: ANN001
-        validate_url(newurl, "redirect")
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-
 def download(url: str, destination: Path, expected_sha256: str) -> None:
-    opener = urllib.request.build_opener(ApprovedRedirectHandler())
-    request = urllib.request.Request(url, headers={"User-Agent": "nginx-ubi-lock-updater/1"})
-    digest = hashlib.sha256()
-    with opener.open(request, timeout=30) as response, destination.open("wb") as output:
-        validate_url(response.geturl(), "final response")
-        for block in iter(lambda: response.read(1024 * 1024), b""):
-            digest.update(block)
-            output.write(block)
-    if digest.hexdigest() != expected_sha256:
-        raise LockError(f"SHA-256 mismatch for {destination.name}")
+    validate_url(url, "seed or signing key")
+    artifacts.require_sha256(expected_sha256, "seed or signing key")
+    artifacts.download(
+        url, destination, artifacts.ALLOWED_HOSTS, ssl.create_default_context(),
+        None, {"size": None, "sha256": expected_sha256},
+    )
 
 
 def main() -> int:

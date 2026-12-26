@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import copy
 import io
+import importlib.util
 import json
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -13,6 +16,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import artifacts  # noqa: E402
 from tests.requirements import requirements
+
+
+seed_spec = importlib.util.spec_from_file_location(
+    "fetch_lock_inputs", Path(artifacts.__file__).with_name("fetch-lock-inputs.py")
+)
+seed_fetch = importlib.util.module_from_spec(seed_spec)
+seed_spec.loader.exec_module(seed_fetch)
 
 
 FINGERPRINT = "8540A6F18833A80E9C1653A42FD21310B49F6B46"
@@ -333,6 +343,7 @@ class ArtifactLockTests(unittest.TestCase):
     def test_download_retries_transient_network_and_http_errors(self) -> None:
         errors = [
             ConnectionResetError(), TimeoutError(),
+            artifacts.socket.gaierror(),
             artifacts.urllib.error.URLError(ConnectionRefusedError()),
             artifacts.http.client.IncompleteRead(b"partial"),
         ] + [artifacts.urllib.error.HTTPError("https://nginx.org/test.rpm", code, "error", {}, None)
@@ -352,7 +363,9 @@ class ArtifactLockTests(unittest.TestCase):
 
     def test_download_rejects_nontransient_failures_without_retry(self) -> None:
         errors = [artifacts.LockError("redirect"), PermissionError(),
-                  artifacts.urllib.error.URLError(artifacts.ssl.SSLCertVerificationError())]
+                  artifacts.urllib.error.URLError(artifacts.ssl.SSLCertVerificationError()),
+                  artifacts.urllib.error.URLError("unsupported protocol"),
+                  artifacts.urllib.error.URLError(PermissionError())]
         errors += [artifacts.urllib.error.HTTPError("https://nginx.org/test.rpm", code, "error", {}, None)
                    for code in (400, 401, 403, 404, 408, 410, 422)]
         for error in errors:
@@ -373,11 +386,150 @@ class ArtifactLockTests(unittest.TestCase):
     def test_download_discards_partial_response_before_retry(self) -> None:
         response = mock.MagicMock()
         response.__enter__.return_value = response
+        response.headers = {}
         response.read.side_effect = [b"partial", ConnectionResetError()]
         destination, opener, sleep = self.run_download([response, io.BytesIO(b"rpm")])
         self.assertEqual(destination.read_bytes(), b"rpm")
         self.assertEqual(opener.open.call_count, 2)
         sleep.assert_called_once_with(1)
+
+
+class ResolverDownloadTests(unittest.TestCase):
+    def test_resolver_retry_policy_with_mocked_curl(self) -> None:
+        script = Path(artifacts.__file__).with_name("download-source.sh")
+        cases = [
+            ([(22, "429"), (0, "200")], True),
+            ([(22, "503"), (0, "200")], True),
+            ([(7, "000"), (28, "000"), (0, "200")], True),
+            ([(22, "404")], False),
+            ([(22, "408")], False),
+            ([(60, "000")], False),
+            ([(28, "000")] * 3, False),
+            ([(22, "503")] * 3, False),
+        ]
+        for outcomes, success in cases:
+            with self.subTest(outcomes=outcomes), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                # The mock writes partial data even on errors to test cleanup.
+                curl = root / "curl"
+                curl.write_text(
+                    "#!/usr/bin/env python3\n"
+                    "import json, os, pathlib, sys\n"
+                    "root = pathlib.Path(os.environ['MOCK_ROOT'])\n"
+                    "calls = root / 'calls'\n"
+                    "index = len(calls.read_text().splitlines()) if calls.exists() else 0\n"
+                    "with calls.open('a') as handle:\n"
+                    "    handle.write(json.dumps(sys.argv[1:]) + '\\n')\n"
+                    "status, code = json.loads(os.environ['MOCK_OUTCOMES'])[index]\n"
+                    "pathlib.Path(sys.argv[sys.argv.index('--output') + 1]).write_bytes(b'rpm')\n"
+                    "print(code, end='')\n"
+                    "sys.exit(status)\n", encoding="utf-8",
+                )
+                curl.chmod(0o700)
+                sleep = root / "sleep"
+                sleep.write_text(
+                    '#!/usr/bin/env bash\nprintf "%s\\n" "$1" >> "$MOCK_ROOT/sleeps"\n',
+                    encoding="utf-8",
+                )
+                sleep.chmod(0o700)
+                environment = dict(os.environ, PATH=f"{root}:{os.environ['PATH']}",
+                                   MOCK_ROOT=str(root), MOCK_OUTCOMES=json.dumps(outcomes))
+                destination = root / "source.rpm"
+                result = subprocess.run(
+                    ["bash", str(script), "https://nginx.org/source.rpm", str(destination)],
+                    env=environment, capture_output=True, text=True, check=False,
+                )
+                self.assertEqual(result.returncode == 0, success, result.stderr)
+                calls = (root / "calls").read_text().splitlines()
+                self.assertEqual(len(calls), len(outcomes))
+                for call in calls:
+                    arguments = json.loads(call)
+                    self.assertEqual(arguments[-1], "https://nginx.org/source.rpm")
+                    self.assertNotIn("--retry", arguments)
+                    self.assertIn("--speed-time", arguments)
+                sleeps = (root / "sleeps")
+                self.assertEqual(sleeps.read_text().splitlines() if sleeps.exists() else [],
+                                 [str(2 ** n) for n in range(len(outcomes) - 1)])
+                self.assertEqual(destination.exists(), success)
+
+
+class SeedDownloadTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.destination = Path(temporary.name) / "seed"
+        self.url = "https://nginx.org/seed.rpm"
+        self.digest = artifacts.hashlib.sha256(b"seed").hexdigest()
+
+    def response(self, payload=b"seed", length="4"):
+        response = io.BytesIO(payload)
+        response.headers = {} if length is None else {"Content-Length": length}
+        return response
+
+    def run_download(self, outcomes, attempts):
+        opener = mock.Mock()
+        opener.open.side_effect = outcomes
+        with mock.patch.object(artifacts.urllib.request, "build_opener", return_value=opener), \
+                mock.patch.object(artifacts.time, "sleep") as sleep:
+            try:
+                seed_fetch.download(self.url, self.destination, self.digest)
+            finally:
+                self.assertEqual(opener.open.call_count, attempts)
+                self.assertEqual(sleep.call_args_list,
+                                 [mock.call(2 ** n) for n in range(attempts - 1)])
+                self.assertEqual({call.args[0].full_url for call in opener.open.call_args_list},
+                                 {self.url})
+
+    def test_success_after_transient_errors(self) -> None:
+        errors = [ConnectionResetError(), TimeoutError(),
+                  artifacts.socket.gaierror(),
+                  artifacts.urllib.error.URLError(ConnectionRefusedError())]
+        errors += [artifacts.urllib.error.HTTPError(self.url, code, "error", {}, None)
+                   for code in (429, 500, 503, 599)]
+        for error in errors:
+            with self.subTest(error=error):
+                self.run_download([error, self.response()], 2)
+                self.assertEqual(self.destination.read_bytes(), b"seed")
+
+    def test_other_http_errors_never_retry(self) -> None:
+        for code in (400, 401, 403, 404, 408, 410, 422):
+            with self.subTest(code=code):
+                error = artifacts.urllib.error.HTTPError(self.url, code, "error", {}, None)
+                with self.assertRaises(artifacts.LockError):
+                    self.run_download([error, AssertionError("must not retry")], 1)
+                self.assertFalse(self.destination.exists())
+
+    def test_failure_after_three_attempts(self) -> None:
+        with self.assertRaises(artifacts.LockError):
+            self.run_download([TimeoutError()] * 3 + [AssertionError("fourth attempt")], 3)
+        self.assertFalse(self.destination.exists())
+
+    def test_integrity_failure_never_retries_even_after_transient_error(self) -> None:
+        for first_attempt in (True, False):
+            for payload, length in ((b"evil", "4"), (b"short", "4"),
+                                    (b"seed", None), (b"seed", "invalid")):
+                with self.subTest(first_attempt=first_attempt, payload=payload, length=length):
+                    outcomes = [] if first_attempt else [TimeoutError()]
+                    outcomes += [self.response(payload, length), AssertionError("must not retry")]
+                    with self.assertRaises(artifacts.LockError):
+                        self.run_download(outcomes, 1 if first_attempt else 2)
+                    self.assertFalse(self.destination.exists())
+
+    def test_partial_response_is_discarded_before_retry(self) -> None:
+        response = mock.MagicMock()
+        response.__enter__.return_value = response
+        response.headers = {"Content-Length": "4"}
+        response.read.side_effect = [b"partial", ConnectionResetError()]
+        self.run_download([response, self.response()], 2)
+        self.assertEqual(self.destination.read_bytes(), b"seed")
+
+    def test_unapproved_redirect_is_terminal(self) -> None:
+        handler = artifacts.ApprovedRedirectHandler(artifacts.ALLOWED_HOSTS)
+        request = artifacts.urllib.request.Request(self.url)
+        for url in ("https://example.invalid/seed.rpm", "http://nginx.org/seed.rpm",
+                    "https://security.access.redhat.com/seed.rpm"):
+            with self.subTest(url=url), self.assertRaises(artifacts.LockError):
+                handler.redirect_request(request, None, 302, "redirect", {}, url)
 
 
 if __name__ == "__main__":
