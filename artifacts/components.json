@@ -3,11 +3,11 @@
   "locks": {
     "amd64": {
       "path": "artifacts/locks/amd64.json",
-      "sha256": "e0698a318671ff12b5a46f6f9b52f9a140db1a360c7dbb429799dcd0afe0380f"
+      "sha256": "66d9c3b5bbb4d10da85135db8d7584e5064cd0295a70d2b8c154de2848d0d801"
     },
     "arm64": {
       "path": "artifacts/locks/arm64.json",
-      "sha256": "2541dd48d69ae4f0f5567f60ff0696ec5be1cbcd9d0be1eca94330339f490e06"
+      "sha256": "68a9e9220655f108de1590b413bb34b69196a89ba0e2591ab8a09572d476eebf"
     }
   },
   "policies": [
@@ -102,11 +102,11 @@
     {"name": "redhat-release", "source_rpm": "redhat-release-9.9-1.0.el9.src.rpm", "license": "GPLv2", "policy": "redhat-ubi9"},
     {"name": "sed", "source_rpm": "sed-4.8-10.el9.src.rpm", "license": "GPLv3+", "policy": "redhat-ubi9"},
     {"name": "setup", "source_rpm": "setup-2.13.7-10.el9.src.rpm", "license": "Public Domain", "policy": "redhat-ubi9"},
-    {"name": "shadow-utils", "source_rpm": "shadow-utils-4.9-17.el9.src.rpm", "license": "BSD and GPLv2+", "policy": "redhat-ubi9"},
-    {"name": "systemd", "source_rpm": "systemd-252-79.el9_9.1.src.rpm", "license": "LGPLv2+ and MIT and GPLv2+", "policy": "redhat-ubi9"},
-    {"name": "systemd-libs", "source_rpm": "systemd-252-79.el9_9.1.src.rpm", "license": "LGPLv2+ and MIT", "policy": "redhat-ubi9"},
-    {"name": "systemd-pam", "source_rpm": "systemd-252-79.el9_9.1.src.rpm", "license": "LGPLv2+ and MIT and GPLv2+", "policy": "redhat-ubi9"},
-    {"name": "systemd-rpm-macros", "source_rpm": "systemd-252-79.el9_9.1.src.rpm", "license": "LGPLv2+ and MIT and GPLv2+", "policy": "redhat-ubi9"},
+    {"name": "shadow-utils", "source_rpm": "shadow-utils-4.9-17.el9_9.1.src.rpm", "license": "BSD and GPLv2+", "policy": "redhat-ubi9"},
+    {"name": "systemd", "source_rpm": "systemd-252-79.el9_9.4.src.rpm", "license": "LGPLv2+ and MIT and GPLv2+", "policy": "redhat-ubi9"},
+    {"name": "systemd-libs", "source_rpm": "systemd-252-79.el9_9.4.src.rpm", "license": "LGPLv2+ and MIT", "policy": "redhat-ubi9"},
+    {"name": "systemd-pam", "source_rpm": "systemd-252-79.el9_9.4.src.rpm", "license": "LGPLv2+ and MIT and GPLv2+", "policy": "redhat-ubi9"},
+    {"name": "systemd-rpm-macros", "source_rpm": "systemd-252-79.el9_9.4.src.rpm", "license": "LGPLv2+ and MIT and GPLv2+", "policy": "redhat-ubi9"},
     {"name": "tzdata", "source_rpm": "tzdata-2026f-1.el9_9.src.rpm", "license": "Public Domain", "policy": "redhat-ubi9"},
     {"name": "util-linux", "source_rpm": "util-linux-2.37.4-28.el9_9.1.src.rpm", "license": "GPLv2 and GPLv2+ and LGPLv2+ and BSD with advertising and Public Domain", "policy": "redhat-ubi9"},
     {"name": "util-linux-core", "source_rpm": "util-linux-2.37.4-28.el9_9.1.src.rpm", "license": "GPLv2 and GPLv2+ and LGPLv2+ and BSD with advertising and Public Domain", "policy": "redhat-ubi9"},
