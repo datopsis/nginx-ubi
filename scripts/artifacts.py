@@ -4,12 +4,14 @@
 from __future__ import annotations
 
 import argparse
+import errno
 import hashlib
 import http.client
 import json
 import os
 import re
 import shutil
+import socket
 import ssl
 import sys
 import tempfile
@@ -479,7 +481,16 @@ def download(url: str, destination: Path, hosts: set[str], context: ssl.SSLConte
     for attempt in range(3):
         try:
             with opener.open(request, timeout=60) as response, destination.open("wb") as output:
+                # Keys and updater seeds have a pinned digest but no reviewed
+                # size. Require a transfer size rather than silently skipping it.
+                length = response.headers.get("Content-Length") if hasattr(response, "headers") else None
+                if length is None and record["size"] is None:
+                    fail("download response is missing Content-Length")
+                if length is not None and not re.fullmatch(r"[0-9]+", length):
+                    fail("download response has invalid Content-Length")
                 shutil.copyfileobj(response, output)
+            if length is not None and destination.stat().st_size != int(length):
+                fail(f"download response has the wrong size: {destination.name}")
             verify_file(destination, record, destination.name)
             return
         except LockError:
@@ -491,12 +502,14 @@ def download(url: str, destination: Path, hosts: set[str], context: ssl.SSLConte
                 retryable = exc.code == 429 or 500 <= exc.code < 600
                 exc.close()
             else:
-                retryable = isinstance(exc, (
-                    urllib.error.URLError, ConnectionError, TimeoutError,
+                reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+                retryable = isinstance(reason, (
+                    ConnectionError, TimeoutError, socket.gaierror,
                     http.client.IncompleteRead,
-                ))
-                if isinstance(getattr(exc, "reason", exc), ssl.SSLCertVerificationError):
-                    retryable = False
+                )) or (
+                    isinstance(reason, OSError)
+                    and reason.errno in {errno.ENETDOWN, errno.ENETUNREACH, errno.EHOSTUNREACH}
+                )
             if not retryable or attempt == 2:
                 fail(f"download failed ({type(exc).__name__})")
             time.sleep(2 ** attempt)
