@@ -20,6 +20,17 @@ but container releases use the upstream-derived format documented in
 
 ### Fixed
 
+- Apply the shared three-attempt transient-download policy to lock-update RPM
+  seeds and signing keys. Check Content-Length on each completed transfer
+  (required when no reviewed size is available) and the pinned SHA-256; integrity
+  failures never retry. Retry only connection failures, timeouts, HTTP 429 and
+  5xx, with mocked-network coverage and cleanup of failed attempts.
+- Bound resolver source-RPM transfers to three attempts with 1s/2s backoff,
+  excluding HTTP 408 and other non-429 4xx. Retain stall timeouts and RPM GPG
+  verification. This resolver path does not expose authenticated repository
+  metadata checksums/sizes, so retries precede signature verification and
+  candidate hash generation rather than a per-attempt metadata integrity check.
+
 - Refresh both native UBI RPM locks for shadow-utils 2:4.9-17.el9_9.1
   and the systemd family 252-79.el9_9.4; rebind the component inventory.
   The glibc family remains at the fixed 2.34-290.el9_9.3.
